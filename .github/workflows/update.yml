@@ -1,0 +1,55 @@
+name: update-library
+
+on:
+  workflow_dispatch:        # ปุ่ม "อัปเดต" ในหน้าเว็บ / กด Run workflow เอง
+  schedule:
+    - cron: "0 19 * * 0"    # ทุกวันอาทิตย์ 19:00 UTC = จันทร์ 02:00 น. เวลาไทย
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-library
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci || npm install
+
+      - name: Unpack existing data
+        run: |
+          if [ -f data/docs.json.gz ] && [ ! -f data/docs.json ]; then
+            gunzip -k data/docs.json.gz
+          fi
+
+      - name: Crawl + build
+        run: npm run crawl
+
+      - name: Repack data
+        run: |
+          gzip -9 -f -k data/docs.json
+          cp data/docs.json.gz docs.json.gz
+          rm -f data/docs.json
+
+      - name: Commit changes
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add index.html data/docs.json.gz docs.json.gz data/changelog.json
+          if git diff --cached --quiet; then
+            echo "ไม่มีเอกสารใหม่"
+          else
+            git commit -m "อัปเดตคลังระเบียบ $(TZ=Asia/Bangkok date +'%Y-%m-%d %H:%M')"
+            git push
+          fi

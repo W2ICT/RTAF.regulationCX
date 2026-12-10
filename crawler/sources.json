@@ -264,7 +264,7 @@
       "dept": "จร.ทอ.",
       "name": "กรมจเรทหารอากาศ — คำสั่ง/ระเบียบ/คู่มือ/พ.ร.บ.วินัยทหาร (หน้า ?page=procedure)",
       "start_urls": [
-        "http://www.inspec.rtaf.mi.th/inspec%20new/home.php?page=procedure"
+        "https://inspec.rtaf.mi.th/inspec%20new/home.php?page=procedure"
       ],
       "allow_domains": [
         "inspec.rtaf.mi.th"
@@ -282,7 +282,7 @@
       "dept": "สนภ.ทอ.",
       "name": "สำนักงานนิรภัยทหารอากาศ — มาตรฐาน (กฎหมาย ระเบียบ คำสั่ง คู่มือ แผน คำแนะนำด้านนิรภัย)",
       "start_urls": [
-        "https://safety.rtaf.mi.th/standards"
+        "https://safety.rtaf.mi.th/standards01"
       ],
       "allow_domains": [
         "safety.rtaf.mi.th"
@@ -295,7 +295,7 @@
         "/web/content/35567/": "/web/content/3557/",
         "/web/content/35568/": "/web/content/3558/"
       },
-      "_note": "ลิงก์ p02/p03 บนเว็บต้นทางพิมพ์เลขผิด (35567/35568) แก้เป็น 3557/3558 ซึ่งตรวจแล้วเป็นไฟล์ p02.pdf/p03.pdf จริง"
+      "_note": "ลิงก์ p02/p03 บนเว็บต้นทางพิมพ์เลขผิด (35567/35568) แก้เป็น 3557/3558 ซึ่งตรวจแล้วเป็นไฟล์ p02.pdf/p03.pdf จริง · 4 พ.ย. 2569: เว็บย้ายหน้า /standards → /standards01 ซึ่งเหลือแค่ลิงก์ไป Intranet (safety.is.rtaf.mi.th เครือข่ายภายใน) ไม่มีไฟล์สาธารณะแล้ว — เอกสารเดิม 174 ฉบับยังเก็บไว้ (ลิงก์ /web/content/ ยังเปิดได้)"
     },
     {
       "id": "rtaf-safety-actionplan",
@@ -347,7 +347,10 @@
       "odoo_slides_channel": "https://maa.rtaf.mi.th/slides/e-ksaaraelaraebiiybthiiekiiywkh-ng-1",
       "group_is_category": true,
       "default_category": "เอกสารสบน.",
-      "default_tags": []
+      "default_tags": [],
+      "title_overrides": {
+        "MAA-RA-06-UAS/2X ประกาศ สบน.ทอ.เรื่อง หลักเกณฑ์การทดสอบภาควิชาการและภาคการบินเพื่อขอรับใบอนุญาตนักบินทหาร อากาศยานไร้คนขับ ประเภท 2X.pdf": "MAA-RA-06-UAS/2X ประกาศ สบน.ทอ.เรื่อง หลักเกณฑ์การทดสอบภาควิชาการและภาคการบินเพื่อขอรับใบอนุญาตนักบินทหาร อากาศยานไร้คนขับ ประเภท 2X"
+      }
     },
     {
       "id": "rtaf-legal-home",
@@ -590,9 +593,9 @@
       "name": "กรมสรรพาวุธทหารอากาศ (สพ.ทอ.) — เอกสารเผยแพร่ (คำสั่ง/ระเบียบ/แผน/แบบฟอร์ม), ระเบียบ/คู่มือ/การแต่งกาย, ระเบียบเพิ่มเติม, คู่มือ IT",
       "start_urls": [
         "https://arm.rtaf.mi.th/publisheddocuments",
-        "https://arm.rtaf.mi.th/raebiiyb/khuumuue/kaaraetngkaay",
+        "https://arm.rtaf.mi.th/rule",
         "https://arm.rtaf.mi.th/ephimetim",
-        "https://arm.rtaf.mi.th/khuumuue"
+        "https://arm.rtaf.mi.th/manuals"
       ],
       "allow_domains": [
         "arm.rtaf.mi.th"
@@ -620,7 +623,7 @@
     },
     {
       "id": "rtaf-medical-docs",
-      "enabled": true,
+      "enabled": false,
       "dept": "พอ.ทอ.",
       "name": "กรมแพทย์ทหารอากาศ (พอ.ทอ.) — เว็บ Joomla ไม่มี sitemap: คำสั่งแต่งตั้ง คณก./คณะทำงาน และบริการการศึกษา พอ. เอาเฉพาะชื่อที่มี ระเบียบ/คำสั่ง/คู่มือ (ตามขอบเขต) — ไม่เอาแผน/จัดซื้อจัดจ้าง/รับสมัคร/รายชื่อผู้ได้รับทุน",
       "start_urls": [
@@ -637,11 +640,12 @@
       "title_strip": " - กรมแพทย์ทหารอากาศ.*$",
       "default_category": "เอกสาร พอ.ทอ.",
       "default_tags": [],
-      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ"
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ",
+      "disabled_note": "10 ธ.ค. 2569: medical.rtaf.mi.th ตั้งหน้า CAPTCHA กันบอต (User validation required) → ดึงอัตโนมัติไม่ได้ ไม่หลบระบบ · เอกสารเดิมยังอยู่ในคลัง"
     },
     {
       "id": "rtaf-medical-downloads",
-      "enabled": true,
+      "enabled": false,
       "dept": "พอ.ทอ.",
       "name": "พอ.ทอ. — หน้า 'เอกสารดาวน์โหลด พอ.' เอาทุกไฟล์ (ผู้ใช้สั่งชัดเจน ยกเว้นจากขอบเขตระเบียบ/คำสั่ง/คู่มือ)",
       "start_urls": [
@@ -658,7 +662,8 @@
       "default_category": "เอกสารดาวน์โหลด พอ.",
       "default_tags": [
         "เอกสารดาวน์โหลด พอ."
-      ]
+      ],
+      "disabled_note": "10 ธ.ค. 2569: medical.rtaf.mi.th ตั้งหน้า CAPTCHA กันบอต (User validation required) → ดึงอัตโนมัติไม่ได้ ไม่หลบระบบ · เอกสารเดิมยังอยู่ในคลัง"
     },
     {
       "id": "rtaf-civil-km",
@@ -666,10 +671,10 @@
       "dept": "ชย.ทอ.",
       "name": "กรมช่างโยธาทหารอากาศ (ชย.ทอ.) — เว็บ PHP/HTML บน IP 164.115.45.75 ไม่มี sitemap: หน้า KM (คู่มือการใช้งานโปรแกรม) เอาเฉพาะชื่อที่มี ระเบียบ/คำสั่ง/คู่มือ (ตามขอบเขต) — โฟลเดอร์ เอกสารเผยแพร่/ (397 ไฟล์ เป็นสื่อการสอน/แบบมาตรฐาน/มาตรฐานครุภัณฑ์ ไม่มีชื่อ ระเบียบ/คำสั่ง/คู่มือ) และข่าว/จัดซื้อจัดจ้างไม่เอา",
       "start_urls": [
-        "http://164.115.45.75/civil-site/KM/KM.html"
+        "https://civil.rtaf.mi.th/civil-site/KM/KM.html"
       ],
       "allow_domains": [
-        "164.115.45.75"
+        "civil.rtaf.mi.th"
       ],
       "file_url_regex": "[.](pdf|docx?|xlsx?)$",
       "file_link_selector": "a[href]",
@@ -685,11 +690,11 @@
     },
     {
       "id": "rtaf-civil-to",
-      "enabled": true,
+      "enabled": false,
       "dept": "ชย.ทอ.",
       "name": "ชย.ทอ. — คำแนะนำทางเทคนิคสายช่างโยธา: โฟลเดอร์ ระเบียบและคำแนะนำ (หมวดทั่วไป/อาคาร/สนามบิน) อ่านจากรายการไฟล์ของเซิร์ฟเวอร์ผ่าน http (ลิงก์ https ของเว็บใบรับรองไม่ตรงกับ IP)",
       "start_urls": [
-        "http://164.115.45.75/civil-site/vittayakarn/TO/"
+        "https://civil.rtaf.mi.th/civil-site/vittayakarn/TO/"
       ],
       "dir_index": true,
       "dir_title_from_folder": true,
@@ -697,7 +702,8 @@
       "default_category": "ระเบียบ",
       "default_tags": [
         "คำแนะนำทางเทคนิคสายช่างโยธา"
-      ]
+      ],
+      "disabled_note": "10 ธ.ค. 2569: ย้ายไป https://civil.rtaf.mi.th แล้วปิดรายการไฟล์ของโฟลเดอร์ (403) → อ่านรายชื่อไฟล์ไม่ได้ · ไฟล์เดิม 4 ฉบับยังเปิดได้ (ย้ายลิงก์แล้ว)"
     },
     {
       "id": "rtaf-civil-sidebar-files",
@@ -707,27 +713,27 @@
       "direct_files": [
         {
           "title": "แผนปฏิบัติราชการ ชย.ทอ. ปี 69",
-          "url": "http://164.115.45.75/civil-site/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B9%81%E0%B8%9E%E0%B8%A3%E0%B9%88/%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%81%E0%B8%B2%E0%B8%A3/69.pdf",
+          "url": "https://civil.rtaf.mi.th/civil-site/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B9%81%E0%B8%9E%E0%B8%A3%E0%B9%88/%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%81%E0%B8%B2%E0%B8%A3/69.pdf",
           "group": "แผนปฏิบัติราชการ"
         },
         {
           "title": "รายการก่อสร้างมาตรฐาน ชย.ทอ. ปี 66",
-          "url": "http://164.115.45.75/civil-site/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B9%81%E0%B8%9E%E0%B8%A3%E0%B9%88/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%90%E0%B8%B2%E0%B8%99/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%90%E0%B8%B2%E0%B8%99%20%E0%B8%8A%E0%B8%A2.%E0%B8%97%E0%B8%AD.%20%E0%B8%9B%E0%B8%B5%2066.pdf",
+          "url": "https://civil.rtaf.mi.th/civil-site/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B9%81%E0%B8%9E%E0%B8%A3%E0%B9%88/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%90%E0%B8%B2%E0%B8%99/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%90%E0%B8%B2%E0%B8%99%20%E0%B8%8A%E0%B8%A2.%E0%B8%97%E0%B8%AD.%20%E0%B8%9B%E0%B8%B5%2066.pdf",
           "group": "รายการมาตรฐาน"
         },
         {
           "title": "รายการวัสดุมาตรฐาน ชย.ทอ. ปี 69",
-          "url": "http://164.115.45.75/civil-site/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B9%81%E0%B8%9E%E0%B8%A3%E0%B9%88/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B8%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%90%E0%B8%B2%E0%B8%99/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B8%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%B5%2069.pdf",
+          "url": "https://civil.rtaf.mi.th/civil-site/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B9%81%E0%B8%9E%E0%B8%A3%E0%B9%88/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B8%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%90%E0%B8%B2%E0%B8%99/%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B8%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%B5%2069.pdf",
           "group": "รายการมาตรฐาน"
         },
         {
           "title": "การบริหารความเสี่ยง ชย.ทอ.: RB ปี 68",
-          "url": "http://164.115.45.75/civil-site/%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87/RB%20%E0%B8%8A%E0%B8%A2.%E0%B8%97%E0%B8%AD.%20%E0%B8%9B%E0%B8%B568.pdf",
+          "url": "https://civil.rtaf.mi.th/civil-site/%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87/RB%20%E0%B8%8A%E0%B8%A2.%E0%B8%97%E0%B8%AD.%20%E0%B8%9B%E0%B8%B568.pdf",
           "group": "การบริหารความเสี่ยง"
         },
         {
           "title": "การบริหารความเสี่ยง ชย.ทอ.: ทะเบียนความเสี่ยง RR ปี 68",
-          "url": "http://164.115.45.75/civil-site/%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87/%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87_RR_2568.pdf",
+          "url": "https://civil.rtaf.mi.th/civil-site/%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87/%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87_RR_2568.pdf",
           "group": "การบริหารความเสี่ยง"
         }
       ],
@@ -739,7 +745,7 @@
       "enabled": true,
       "dept": "ชย.ทอ.",
       "name": "ชย.ทอ. — ลิงก์ตามเมนู 'ระบบงานและเอกสารเผยแพร่' ที่ผู้ใช้ขอ (เอกสารสัมมนา/เอกสารฝ่ายอำนวยการบน Google, ระบบงานที่ต้องล็อกอิน — ไม่ได้เข้าสู่ระบบ, โฟลเดอร์แบบมาตรฐาน) ระบุเอง",
-      "source_page": "http://164.115.45.75/civil-site/index1.php",
+      "source_page": "https://civil.rtaf.mi.th/civil-site/index1.php",
       "default_category": "เอกสาร ชย.ทอ.",
       "default_tags": [],
       "items": [
@@ -801,7 +807,7 @@
         },
         {
           "title": "ระบบจัดเก็บและค้นหาคำสั่ง ชย.ทอ. (ต้องล็อกอิน)",
-          "url": "http://164.115.45.75/commandCivil/login1.php",
+          "url": "https://civil.rtaf.mi.th/commandCivil/login1.php",
           "category": "ระบบงาน",
           "tags": [
             "ระบบงาน ชย.ทอ."
@@ -809,7 +815,7 @@
         },
         {
           "title": "ระบบรายงานตามคำสั่ง ทอ.(เฉพาะ) ที่ 112/46 (ต้องล็อกอิน)",
-          "url": "http://164.115.45.75/112/login.php",
+          "url": "https://civil.rtaf.mi.th/112/login.php",
           "category": "ระบบงาน",
           "tags": [
             "ระบบงาน ชย.ทอ."
@@ -817,7 +823,7 @@
         },
         {
           "title": "สืบค้นคุณลักษณะเฉพาะและแจ้งความต้องการครุภัณฑ์ (ต้องล็อกอิน)",
-          "url": "http://164.115.45.75/spec/",
+          "url": "https://civil.rtaf.mi.th/spec/",
           "category": "ระบบงาน",
           "tags": [
             "ระบบงาน ชย.ทอ."
@@ -825,7 +831,7 @@
         },
         {
           "title": "บันทึกการประชุม ชย.ทอ. (ต้องล็อกอิน)",
-          "url": "http://164.115.45.75/civil-site/login%E0%B8%9A%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B6%E0%B8%81%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B8%E0%B8%A1.php",
+          "url": "https://civil.rtaf.mi.th/civil-site/login%E0%B8%9A%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B6%E0%B8%81%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B8%E0%B8%A1.php",
           "category": "ระบบงาน",
           "tags": [
             "ระบบงาน ชย.ทอ."
@@ -833,7 +839,7 @@
         },
         {
           "title": "ระบบจัดเก็บภาพภารกิจและกิจกรรม ชย.ทอ. (ต้องล็อกอิน)",
-          "url": "http://164.115.45.75/photoup/loginuser.php",
+          "url": "https://civil.rtaf.mi.th/photoup/loginuser.php",
           "category": "ระบบงาน",
           "tags": [
             "ระบบงาน ชย.ทอ."
@@ -841,7 +847,7 @@
         },
         {
           "title": "เอกสารประกอบการเรียนการสอนสายวิทยาการช่างโยธา (ต้องล็อกอิน)",
-          "url": "http://164.115.45.75/civil-site/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B9%81%E0%B8%9E%E0%B8%A3%E0%B9%88/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%AD%E0%B8%99%E0%B8%AA%E0%B8%B2%E0%B8%A2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%B2/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%AD%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99.php",
+          "url": "https://civil.rtaf.mi.th/civil-site/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B9%81%E0%B8%9E%E0%B8%A3%E0%B9%88/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%AD%E0%B8%99%E0%B8%AA%E0%B8%B2%E0%B8%A2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%B2/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%AD%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99.php",
           "category": "ระบบงาน",
           "tags": [
             "ระบบงาน ชย.ทอ."
@@ -857,7 +863,7 @@
         },
         {
           "title": "แบบก่อสร้างมาตรฐาน ทอ. ปี 66 (โฟลเดอร์แบบมาตรฐาน: แบบ AutoCAD ภาพ และเอกสาร)",
-          "url": "http://164.115.45.75/civil-site/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B9%81%E0%B8%9E%E0%B8%A3%E0%B9%88/%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%90%E0%B8%B2%E0%B8%99/",
+          "url": "https://civil.rtaf.mi.th/civil-site/%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9C%E0%B8%A2%E0%B9%81%E0%B8%9E%E0%B8%A3%E0%B9%88/%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%90%E0%B8%B2%E0%B8%99/",
           "category": "แบบมาตรฐาน",
           "tags": [
             "แบบมาตรฐาน"

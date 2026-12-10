@@ -47,7 +47,57 @@ for (const d of data.docs) {
   kept.push(d);
 }
 data.docs = kept;
+
+// ---------- ประวัติการอัปเดต (data/changelog.json) ----------
+// เทียบสถานะเอกสารกับรอบก่อน (state) → บันทึก เพิ่มใหม่ / หายไป / เปลี่ยน (ชื่อ ปี สถานะ หน่วย) เป็นรายการของวันนี้
+// build ซ้ำในวันเดียวกันจะรวมเข้ารายการเดียว · ใส่หมายเหตุรอบนี้ได้: node crawler/build.mjs --note "ข้อความ"
+const CL = path.join(ROOT, "data/changelog.json");
+const FIELDS = ["title", "year", "status", "dept"];
+const snap = d => [d.title, d.year || null, d.status || "", d.dept];
+const curState = Object.fromEntries(kept.map(d => [d.id, snap(d)]));
+const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Bangkok" }); // YYYY-MM-DD เวลาไทย
+const noteArg = (() => { const i = process.argv.indexOf("--note"); return i > 0 ? process.argv[i + 1] : ""; })();
+let cl = fs.existsSync(CL) ? JSON.parse(fs.readFileSync(CL, "utf8")) : null;
+if (!cl) {
+  // ครั้งแรก: สร้างประวัติย้อนหลังจากวันที่ดึงเอกสาร (fetched)
+  const byDate = new Map();
+  for (const d of kept) { const k = (d.fetched || today).slice(0, 10); (byDate.get(k) || byDate.set(k, []).get(k)).push(d.id); }
+  let total = 0;
+  cl = { entries: [...byDate.keys()].sort().map((date, i) => ({ date, total: (total += byDate.get(date).length), note: i ? "" : "เริ่มต้นคลัง", added: byDate.get(date), removed: [], changed: [] })), state: curState };
+} else {
+  const prev = cl.state || {};
+  const added = Object.keys(curState).filter(id => !prev[id]);
+  const removed = Object.keys(prev).filter(id => !curState[id]).map(id => ({ id, title: prev[id][0], dept: prev[id][3] }));
+  const changed = [];
+  for (const id of Object.keys(curState)) {
+    if (!prev[id]) continue;
+    FIELDS.forEach((f, i) => { if (JSON.stringify(prev[id][i]) !== JSON.stringify(curState[id][i])) changed.push({ id, f, from: prev[id][i], to: curState[id][i] }); });
+  }
+  if (added.length || removed.length || changed.length || noteArg) {
+    let e = cl.entries.find(x => x.date === today);
+    if (!e) cl.entries.push(e = { date: today, total: 0, note: "", added: [], removed: [], changed: [] });
+    const addedSet = new Set(e.added.concat(added));
+    e.added = [...addedSet];
+    e.removed = e.removed.filter(r => !curState[r.id]).concat(removed.filter(r => !addedSet.has(r.id)));
+    e.added = e.added.filter(id => curState[id]);
+    for (const c of changed) {
+      if (addedSet.has(c.id)) continue; // ใหม่ในรอบนี้อยู่แล้ว ไม่ต้องนับเป็นแก้ไข
+      const old = e.changed.find(x => x.id === c.id && x.f === c.f);
+      if (old) old.to = c.to; else e.changed.push(c);
+    }
+    e.changed = e.changed.filter(c => JSON.stringify(c.from) !== JSON.stringify(c.to) && curState[c.id]);
+    if (noteArg) e.note = noteArg;
+    console.log(`ประวัติการอัปเดต ${today}: ใหม่ ${added.length} · หายไป ${removed.length} · เปลี่ยน ${changed.length}`);
+  }
+  cl.state = curState;
+}
+const last = cl.entries[cl.entries.length - 1];
+if (last) last.total = kept.length;
+fs.writeFileSync(CL, JSON.stringify(cl));
+data.changelog = cl.entries; // ฝังไปกับข้อมูล (ไม่เก็บ state)
+
 const raw = JSON.stringify(data);
+delete data.changelog;
 fs.writeFileSync(DATA, JSON.stringify(data, null, 1));
 const b64 = zlib.gzipSync(Buffer.from(raw), { level: 9 }).toString("base64");
 const html = fs.readFileSync(HTML, "utf8");

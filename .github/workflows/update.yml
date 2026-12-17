@@ -3,8 +3,7 @@ name: update-library
 on:
   workflow_dispatch:        # ปุ่ม "อัปเดต" ในหน้าเว็บ / กด Run workflow เอง
   schedule:
-    - cron: "0 19 * * 0"    # ทุกวันอาทิตย์ 19:00 UTC = จันทร์ 02:00 น. เวลาไทย
-
+      - cron: "0 1 * * *"    # ทุกวัน 01:00 UTC = 08:00 น. เวลาไทย
 permissions:
   contents: write
 

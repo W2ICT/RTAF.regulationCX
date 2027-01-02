@@ -105,6 +105,51 @@ async function pdfText(buf) {
   return out.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, S.max_text_chars);
 }
 
+// title_from: "block" — ชื่อเอกสารอยู่รอบๆ ลิงก์ (ลิงก์เป็นไอคอน หรือคำกลางๆ เช่น "Download", "เปิดดู")
+// ลำดับ: ข้อความในลิงก์ → เซลล์แรกของแถวตาราง → ข้อความก่อนลิงก์ (หลังลิงก์ไฟล์ก่อนหน้า) → ข้อความหลังลิงก์ โดยขยายกรอบออกทีละชั้น
+const GENERIC = /อ่านออนไลน์|คลิก(?:เพื่อ|ที่นี่)?\s*(?:อ่าน|ดาวน์โหลด|ดู)?(?:ไฟล์|เอกสาร)?|ดาวน์\s*โหลด(?:ไฟล์|เอกสาร)?|click|down\s*load\s*(?:file)?|(?:pdf|doc)\s*file|เปิดดู|RTAF SOFTWARE CENTER|\bnew\b\s*!*/gi;
+const ungeneric = t => t.replace(/[\u200b\ufeff]/g, "").replace(GENERIC, " ").replace(/[\s\u00a0]+/g, " ").replace(/^[\s.>–:-]+|[\s>–:-]+$/g, "").trim();
+const hasWords = t => (t.match(/[ก-๙A-Za-z]/g) || []).length >= 4;
+function blockTitle($, a) {
+  const own = ungeneric($(a).text());
+  if (hasWords(own)) return own;
+  const tr = $(a).closest("tr");
+  if (tr.length) { const c = tr.find("td").toArray().map(td => ungeneric($(td).text())).find(hasWords); if (c) return c; }
+  const isFile = n => n.name === "a" && /\/web\/content\/|\.(pdf|docx?|xlsx?)|drive\.google/i.test(n.attribs.href || "");
+  let el = a.parent;
+  for (let up = 0; el && el.type === "tag" && el.name !== "body" && up < 7; up++, el = el.parent) {
+    let before = "", after = "", state = 0; // 0 = ก่อนลิงก์, 1 = หลังลิงก์, 2 = เจอลิงก์ถัดไปแล้ว
+    const walk = n => {
+      if (state === 2) return;
+      if (n === a) { state = 1; return; }
+      if (n.type === "text") { if (state) after += n.data; else before += n.data; return; }
+      if (n.type !== "tag") return;
+      if (isFile(n)) { if (state) { state = 2; return; } const t = ungeneric($(n).text()); before = ""; if (t) return; return; }
+      if (state) after += " "; else before += " ";
+      for (const c of n.children) walk(c);
+    };
+    for (const c of el.children) walk(c);
+    const b = ungeneric(before), f = ungeneric(after);
+    if (hasWords(b)) return b.length <= 260 ? b : "";
+    if (hasWords(f)) return f.length <= 260 ? f : "";
+  }
+  return "";
+}
+
+// dedupe_title: ชื่อเดียวกันแบบทางการ (ระเบียบ/คำสั่ง/ข้อบังคับ/กฎหมาย ที่มีเลขที่หรือปี) = ฉบับเดียวกัน แม้สแกนคนละไฟล์
+const officialKey = t => {
+  let s = arabic(t).replace(/[\u200b\ufeff]/g, "").replace(/\.(pdf|docx?)$/i, "").replace(/ํา/g, "ำ").replace(/^\s*[-–>.]*\s*/, "")
+    .replace(/^\s*25\d\d\s+/, "").replace(/^\s*\d{1,2}\s*[.)-]\s*/, "").replace(/^\s*(สธน|สตน|กพ|จร|กบ|สนภ)\.ทอ\.\s*-\s*/, "")
+    .replace(/กองทัพอากาศ/g, "ทอ.").replace(/กระทรวงกลาโหม/g, "กห.").replace(/พระราชบัญญัติ|พรบ\.?/g, "พ.ร.บ.").replace(/เเ/g, "แ").replace(/\(เฉพาะ\)|เฉพาะ|\(ฉ\)/g, "").replace(/_/g, "/");
+  // คู่มือ: ชื่อเหมือนกันทุกตัวอักษร (ไม่นับช่องว่างและวลี "ประกอบระเบียบ…")
+  if (/^คู่มือ/.test(s)) { const m = s.replace(/\(?ประกอบระเบียบ.*$/, "").replace(/พ\.ศ\.?/g, "").replace(/[\s.,()-]/g, ""); return m.length >= 18 ? m : ""; }
+  if (!/^(ระเบียบ|คำสั่ง|ข้อบังคับ|พ\.?ร\.?[บกฎ]|ประกาศ|กฎกระทรวง)/.test(s)) return "";
+  const ord = s.match(/^คำสั่ง\s*([ก-ฮ.\s]+?)\s*ที่\s*(\d+)\s*\/\s*(\d{2,4})/); // คำสั่ง: หน่วย + เลขที่/ปี พอแล้ว
+  if (ord) return "คำสั่ง" + ord[1].replace(/[\s.]/g, "") + ord[2] + "/" + ord[3].slice(-2);
+  if (!/25\d\d|24\d\d/.test(s)) return "";
+  return s.replace(/พ\.ศ\.?/g, "").replace(/ว่าด้วย/g, "").replace(/[\s.,()"“”​-]/g, "");
+};
+
 // เก็บลิงก์ไฟล์จากหน้าเดียว คืน [{href, text}]
 function filesOnPage($, base, src) {
   const re = new RegExp(src.file_url_regex || "\\.(pdf|docx?)(\\?|$)", "i");
@@ -121,6 +166,11 @@ function filesOnPage($, base, src) {
     try { href = new URL($(a).attr("href"), base).href.replace("http://web/", base.origin + "/"); } catch { return; } // ข้ามลิงก์ที่ไม่ใช่ URL (เช่น tel:)
     // url_rewrites: แก้ลิงก์ที่เว็บต้นทางพิมพ์ผิด เช่น {"/web/content/35567/": "/web/content/3557/"}
     for (const [from, to] of Object.entries(src.url_rewrites || {})) href = href.replace(from, to);
+    // ตัวอ่าน PDF ของ Odoo (viewer.html?file=/web/content/<id>) -> ใช้ที่อยู่ไฟล์จริง
+    const vw = href.match(/\/pdfjs\/web\/viewer\.html\?file=([^&#]+)/);
+    if (vw) { try { href = new URL(decodeURIComponent(vw[1]).replace(/\?download=false.*$/, ""), href).href; } catch {} }
+    const dOpen = href.match(/drive\.google\.com\/open\?(?:.*&)?id=([\w-]+)/);
+    if (dOpen) href = `https://drive.google.com/file/d/${dOpen[1]}/view`;
     const linkOnly = !!(reLink && reLink.test(href));
     if (!linkOnly && !re.test(href)) return;
     const isDownload = /[?&]download=true/.test(href);
@@ -134,7 +184,16 @@ function filesOnPage($, base, src) {
       const pos = order.get(a);
       for (const h of headings) { if (h.i < pos) group = h.t; else break; }
     }
-    let text = ($(a).text() || "").replace(/[\s ]+/g, " ").trim();
+    if (src.title_from === "block") {
+      // จัดชื่อ: "2552 ระเบียบ …_ยกเลิกใช้งาน" -> ปี 2552 + สถานะยกเลิกแล้ว, "ที่ 48_58-เรื่อง" -> "ที่ 48/58 เรื่อง"
+      let t = arabic(blockTitle($, a));
+      const yr = (t.match(/^(2[45]\d\d)\s+(?=\D|\d\d\.)/) || [])[1], off = /[_ (]*ยกเลิกใช้งาน\)?\s*$/.test(t);
+      t = t.replace(/^2[45]\d\d\s+(?=\D|\d\d\.)/, "").replace(/[_ (]*ยกเลิกใช้งาน\)?\s*$/, "").replace(/^\d{1,2}\s*\.\s*(?=\D)/, "")
+        .replace(/^[ก-๙]{1,4}\.ทอ\.\s*-\s*/, "").replace(/(ที่ \d+)_(\d\d)\s*-?\s*/, "$1/$2 ").replace(/_/g, " ").trim();
+      if (t) out.push({ href: isDownload ? cleanHref : href, text: t, group, linkOnly, year: yr ? Number(yr) : null, status: off ? "ยกเลิกแล้ว" : "" });
+      return;
+    }
+    let text = ($(a).text() || "").replace(/[\s ]+/g, " ").trim();
     if (!/[ก-๙A-Za-z0-9]/.test(text)) text = ""; // ข้อความในลิงก์เป็นแค่ขีด/เครื่องหมาย (เช่น "-") ถือว่าไม่มีชื่อ
     // ลิงก์เป็นแค่ไอคอน: ใช้ข้อความเซลล์แรกของแถวตาราง หรือ alt ของรูป
     if (!text) { const tr = $(a).closest("tr"); if (tr.length) {
@@ -384,7 +443,20 @@ async function crawlSource(src, docs) {
     if (n >= limit) break;
     const id = crypto.createHash("sha1").update(src.id + key).digest("hex").slice(0, 12);
     if (seenId(id) || knownKeys.has(src.id + key)) continue;
+    // title_must_not_match: ตัดรายการนอกขอบเขตทิ้ง (ตรวจจากชื่อ) · dedupe_title: ชื่อทางการตรงกับฉบับที่มีแล้ว -> บันทึกเป็นที่มาอื่น
+    const notRe = src.title_must_not_match ? new RegExp(src.title_must_not_match) : null;
+    if (notRe && f.text && notRe.test(f.text)) { console.log("  ข้าม (ไม่เอา):", f.text.slice(0, 60)); continue; }
+    if (src.dedupe_title && f.text) {
+      const k = officialKey(f.text), same = k && [...docs.values()].find(d => officialKey(d.title) === k);
+      if (same) {
+        (same.alsoIn ||= []).push({ id, dept: src.dept, url: f.href, srcKey: src.id + key });
+        knownKeys.add(src.id + key);
+        console.log(`  = ชื่อตรงกับ "${same.title.slice(0, 60)}" (${same.dept}) รวมเป็นรายการเดียว`);
+        continue;
+      }
+    }
     if (f.linkOnly) {
+      if (src.title_from === "block" && src.title_must_match && !new RegExp(src.title_must_match).test(f.text + " " + (f.group || ""))) { console.log("  ข้าม (นอกขอบเขต):", f.text.slice(0, 50)); continue; }
       // เก็บเป็นรายการลิงก์ ไม่ดาวน์โหลดไฟล์ (ไม่มีข้อความเนื้อหาให้ค้น ค้นได้จากชื่อ)
       const title = cleanTitle(f.text || f.pageTitle);
       console.log(`  + [ลิงก์] ${title.slice(0, 60)}`);
@@ -393,7 +465,7 @@ async function crawlSource(src, docs) {
         dept: src.dept,
         category: arabic(classify(title, src, f.group)),
         tags: [...new Set([...(src.default_tags || []), ...(f.group && f.group !== title ? [f.group] : [])])].map(arabic),
-        year: thaiYear(title), status: "ใช้บังคับ",
+        year: thaiYear(title) || f.year || null, status: f.status || "ใช้บังคับ",
         url: f.href, source: f.page, linkOnly: true,
         fetched: new Date().toISOString().slice(0, 10), text: "",
       });
@@ -455,8 +527,8 @@ async function crawlSource(src, docs) {
       dept: src.dept,
       category: arabic(classify(title, src, f.group)),
       tags: [...new Set([...(src.default_tags || []), ...(f.group ? [f.group] : []), ...(!f.group && f.pageTitle && f.pageTitle !== title ? [f.pageTitle] : [])])].map(arabic),
-      year: thaiYear(title) || thaiYear(text.slice(0, 800)),
-      status: "ใช้บังคับ",
+      year: thaiYear(title) || f.year || thaiYear(text.slice(0, 800)),
+      status: f.status || "ใช้บังคับ",
       url: f.href, source: f.page,
       sizeMB: Math.round(size / 104857.6) / 10,
       fetched: new Date().toISOString().slice(0, 10),
@@ -466,6 +538,13 @@ async function crawlSource(src, docs) {
   }
 }
 
+// PDF เสีย: pdf.js โยน error นอก promise ที่รออยู่ -> แจ้งแล้วทำต่อ ไม่ให้ล้มทั้งรอบ
+process.on("unhandledRejection", e => console.log("  เตือน: PDF มีโครงสร้างเสีย —", String(e?.message || e).slice(0, 120)));
+const save = () => {
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT + ".tmp", JSON.stringify({ updated: new Date().toISOString(), docs: [...docs.values()] }, null, 1));
+  fs.renameSync(OUT + ".tmp", OUT); // เขียนให้เสร็จก่อนค่อยแทนที่ กันไฟล์พังถ้าถูกปิดกลางคัน
+};
 const docs = new Map();
 if (fs.existsSync(OUT)) {
   const j = JSON.parse(fs.readFileSync(OUT, "utf8"));
@@ -477,8 +556,9 @@ const seenId = id => docs.has(id) || knownIds.has(id);
 for (const d of docs.values()) { if (d.srcKey) knownKeys.add(d.srcKey); for (const a of d.alsoIn || []) { knownKeys.add(a.srcKey); if (a.id) knownIds.add(a.id); } }
 for (const src of cfg.sources) {
   if (only ? src.id !== only : !src.enabled) { console.log("[ข้าม]", src.id); continue; }
-  await crawlSource(src, docs);
+  // เว็บหน่วยหนึ่งล่ม/ผิดพลาด ไม่ทำให้หน่วยอื่นเสีย และบันทึกทันทีเมื่อจบแต่ละหน่วย
+  try { await crawlSource(src, docs); } catch (e) { console.log("  ผิดพลาด (ข้ามหน่วยนี้)", src.id, e?.message || e); }
+  save();
 }
-fs.mkdirSync(path.dirname(OUT), { recursive: true });
-fs.writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), docs: [...docs.values()] }, null, 1));
+save();
 console.log(`รวม ${docs.size} ฉบับ -> ${path.relative(ROOT, OUT)}`);

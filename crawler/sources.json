@@ -1648,6 +1648,500 @@
           "category": "ตำรา"
         }
       ]
+    },
+    {
+      "id": "rtaf-odmbc-regs",
+      "enabled": true,
+      "dept": "สน.ผบ.ดม.",
+      "name": "สำนักงานผู้บังคับทหารอากาศดอนเมือง — ระเบียบ คำสั่ง ที่เกี่ยวข้อง (ทั้งหน้า)",
+      "start_urls": [
+        "https://odmbc.rtaf.mi.th/raebiiyb-khamsang-thiiekiiywkh-ng"
+      ],
+      "allow_domains": [
+        "odmbc.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร สน.ผบ.ดม.",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-wing2-regs",
+      "enabled": true,
+      "dept": "บน.2",
+      "name": "กองบิน 2 — ระเบียบกองทัพอากาศ + ระเบียบที่เกี่ยวข้องกองบิน 2 (ทั้งสองหน้า)",
+      "start_urls": [
+        "https://wing2.rtaf.mi.th/raebiiybk-ngthaph-aakaas",
+        "https://wing2.rtaf.mi.th/raebiiybthiiekiiywkh-ngk-ngbin-2"
+      ],
+      "allow_domains": [
+        "wing2.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก|^แผน|AED|สมุดปกขาว|^ยุทธศาสตร์",
+      "default_category": "เอกสาร บน.2",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-educate-regs",
+      "enabled": true,
+      "dept": "ยศ.ทอ.",
+      "name": "กรมยุทธศึกษาทหารอากาศ — หน้าหลัก + งานบริหารการศึกษา (เฉพาะระเบียบ/คำสั่ง/คู่มือ/หลักนิยม)",
+      "start_urls": [
+        "https://educate.rtaf.mi.th/homepage",
+        "https://educate.rtaf.mi.th/rabbngaanphaayainhnwy"
+      ],
+      "allow_domains": [
+        "educate.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร ยศ.ทอ.",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-welfare-regs",
+      "enabled": true,
+      "dept": "สก.ทอ.",
+      "name": "กรมสวัสดิการทหารอากาศ — ระเบียบ, competency, culture",
+      "start_urls": [
+        "https://welfare.rtaf.mi.th/regularity",
+        "https://welfare.rtaf.mi.th/competency",
+        "https://welfare.rtaf.mi.th/culture"
+      ],
+      "allow_domains": [
+        "welfare.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร สก.ทอ.",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-fts-regs",
+      "enabled": true,
+      "dept": "รร.การบิน",
+      "name": "โรงเรียนการบิน — กฎหมายที่เกี่ยวข้อง, เทคโนโลยีสารสนเทศ, ระเบียบการพักอาศัย",
+      "start_urls": [
+        "https://fts.rtaf.mi.th/kthmaaythiiekiiywkh-ng",
+        "https://fts.rtaf.mi.th/khwaamruudaanethkhonolyiisaarsneths-rr-kaarbin",
+        "https://fts.rtaf.mi.th/raebiiybkaarphak-aasay-2561"
+      ],
+      "allow_domains": [
+        "fts.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม|พ\\.ร\\.บ|พ\\.ร\\.ฎ|พระราช",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร รร.การบิน",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-quarter-regs",
+      "enabled": true,
+      "dept": "พธ.ทอ.",
+      "name": "กรมพลาธิการทหารอากาศ — ข้อมูลสายวิทยาการพลาธิการและพัสดุ, นิรภัยภาคพื้น",
+      "start_urls": [
+        "https://quarter.rtaf.mi.th/brikaarkh-muulsaaywithyaakaarphlaathikaaraelaphasdu",
+        "https://quarter.rtaf.mi.th/ngaandaannirphayphaakhphuuen"
+      ],
+      "allow_domains": [
+        "quarter.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม|หลักเกณฑ์|ขนาดมาตรฐาน|ตำรา",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร พธ.ทอ.",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-wing1-regs",
+      "enabled": true,
+      "dept": "บน.1",
+      "name": "กองบิน 1 — เอกสารเผยแพร่ (คู่มือ)",
+      "start_urls": [
+        "https://wing1.rtaf.mi.th/published-documents"
+      ],
+      "allow_domains": [
+        "wing1.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร บน.1",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-wing5-regs",
+      "enabled": true,
+      "dept": "บน.5",
+      "name": "กองบิน 5 — ดาวน์โหลด, competency, สิ่งแวดล้อม",
+      "start_urls": [
+        "https://wing5.rtaf.mi.th/download",
+        "https://wing5.rtaf.mi.th/kms",
+        "https://wing5.rtaf.mi.th/singaewdl-mk-ngbin-5"
+      ],
+      "allow_domains": [
+        "wing5.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร บน.5",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-wing7-regs",
+      "enabled": true,
+      "dept": "บน.7",
+      "name": "กองบิน 7 — เอกสาร, นิรภัย",
+      "start_urls": [
+        "https://wing7.rtaf.mi.th/document",
+        "https://wing7.rtaf.mi.th/prachaasamphanthnirphay"
+      ],
+      "allow_domains": [
+        "wing7.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร บน.7",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-wing21-regs",
+      "enabled": true,
+      "dept": "บน.21",
+      "name": "กองบิน 21 — ระเบียบ/คู่มือในหมวดเอกสารเผยแพร่",
+      "start_urls": [
+        "https://wing21.rtaf.mi.th/blog/e-ksaarephyaephr-11/khuumuue-maatrkaarainkaarp-ngkanaelaaekaikhpayhaa-kaarlwnglaemidhruue-khukkhaamthaangephsainkaarthamngaan-671",
+        "https://wing21.rtaf.mi.th/blog/e-ksaarephyaephr-11/raebiiybklaaohm-waadwypramwlcchriythrrmaelakaarraksaacchriythrrm-ph-s-25634-308",
+        "https://wing21.rtaf.mi.th/blog/e-ksaarephyaephr-11/kicchkaarekstraelasingaewdl-m-k-ngbin-21-22",
+        "https://wing21.rtaf.mi.th/blog/e-ksaarephyaephr-11/raebiiyb-bn-21-waadwykaarphak-aasay-ph-s-2561-13",
+        "https://wing21.rtaf.mi.th/blog/e-ksaarephyaephr-11/khuumuue-kaarcchadkaarkhyak-ngbin-21-12"
+      ],
+      "allow_domains": [
+        "wing21.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร บน.21",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-wing41-regs",
+      "enabled": true,
+      "dept": "บน.41",
+      "name": "กองบิน 41 — กฎหมายที่เกี่ยวข้อง",
+      "start_urls": [
+        "https://wing41.rtaf.mi.th/lawrtaf"
+      ],
+      "allow_domains": [
+        "wing41.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร บน.41",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-wing46-regs",
+      "enabled": true,
+      "dept": "บน.46",
+      "name": "กองบิน 46 — ระเบียบ คำสั่ง, สโมสร, แบบฟอร์ม, สิ่งแวดล้อม",
+      "start_urls": [
+        "https://wing46.rtaf.mi.th/raebiiyb-khamsang",
+        "https://wing46.rtaf.mi.th/sms-th-bn-46",
+        "https://wing46.rtaf.mi.th/aebbf-rm",
+        "https://wing46.rtaf.mi.th/singaewdl-m/phlangngaanthdaethn",
+        "https://wing46.rtaf.mi.th/digital-literacy"
+      ],
+      "allow_domains": [
+        "wing46.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร บน.46",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-wing56-regs",
+      "enabled": true,
+      "dept": "บน.56",
+      "name": "กองบิน 56 — ระเบียบ คำสั่ง คู่มือ นโยบาย",
+      "start_urls": [
+        "https://wing56.rtaf.mi.th/?page_id=1674"
+      ],
+      "allow_domains": [
+        "wing56.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร บน.56",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-wing23-regs",
+      "enabled": true,
+      "dept": "บน.23",
+      "name": "กองบิน 23 — คู่มือการใช้งาน",
+      "start_urls": [
+        "https://wing23.rtaf.mi.th/khuumuue-kaaraichngaanaelaaifle-ksaartaang"
+      ],
+      "allow_domains": [
+        "wing23.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร บน.23",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-trans-regs",
+      "enabled": true,
+      "dept": "ขส.ทอ.",
+      "name": "กรมขนส่งทหารอากาศ — นิรภัยภาคพื้น ขส.ทอ.",
+      "start_urls": [
+        "https://trans.rtaf.mi.th/index.php/2019-12-25-03-35-13"
+      ],
+      "allow_domains": [
+        "trans.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร ขส.ทอ.",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-atts-regs",
+      "enabled": true,
+      "dept": "รร.จอ.",
+      "name": "โรงเรียนจ่าอากาศ — KM, ผลงานวิชาการ, ประกันคุณภาพ (คู่มือ)",
+      "start_urls": [
+        "https://atts.rtaf.mi.th/index.php/2017-02-07-05-11-47",
+        "https://atts.rtaf.mi.th/index.php/2026-11-27-05-12-16",
+        "https://atts.rtaf.mi.th/index.php/2026-11-27-05-18-32"
+      ],
+      "allow_domains": [
+        "atts.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร รร.จอ.",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-iam-regs",
+      "enabled": true,
+      "dept": "สวบ.ทอ.",
+      "name": "สถาบันเวชศาสตร์การบินฯ — PMQA 4.0 (คู่มือ)",
+      "start_urls": [
+        "https://iam.rtaf.mi.th/kaarbrihaarcchadkaarphaakhrath-pmqa-4-0"
+      ],
+      "allow_domains": [
+        "iam.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร สวบ.ทอ.",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-spoc-docs",
+      "enabled": true,
+      "dept": "ศปอว.ทอ.",
+      "name": "ศูนย์ปฏิบัติการทางอวกาศฯ — เอกสารเผยแพร่ (ตำรา)",
+      "start_urls": [
+        "https://spoc.rtaf.mi.th/e-ksaarephyaephr-2"
+      ],
+      "allow_domains": [
+        "spoc.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม|ตำรา",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร ศปอว.ทอ.",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-scs-regs",
+      "enabled": true,
+      "dept": "สง.ปรมน.ทอ.",
+      "name": "สำนักงานประสานภารกิจด้านความมั่นคงฯ — ดาวน์โหลด, การเสริมสร้างคุณธรรม",
+      "start_urls": [
+        "https://scs.rtaf.mi.th/daawnohld",
+        "https://scs.rtaf.mi.th/kaaresrimsraangkhunthrrm"
+      ],
+      "allow_domains": [
+        "scs.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร สง.ปรมน.ทอ.",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-admin-saraban",
+      "enabled": true,
+      "dept": "สบ.ทอ.",
+      "name": "กรมสารบรรณทหารอากาศ — คู่มือปฏิบัติงานสารบรรณ (ทั้งหน้า), ดาวน์โหลด, ตำรา (Drive → ลิงก์)",
+      "start_urls": [
+        "https://admin.rtaf.mi.th/khuumuue-ptibatingaansaarbrrn",
+        "https://admin.rtaf.mi.th/download",
+        "https://admin.rtaf.mi.th/tamraasaarbrrn"
+      ],
+      "allow_domains": [
+        "admin.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม|คำย่อ|รูปแบบการพิมพ์",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร สบ.ทอ.",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-dev-document",
+      "enabled": true,
+      "dept": "สพร.ทอ.",
+      "name": "สำนักงานพัฒนาระบบราชการกองทัพอากาศ — document (Drive → ลิงก์)",
+      "start_urls": [
+        "https://dev.rtaf.mi.th/document"
+      ],
+      "allow_domains": [
+        "dev.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_match": "ระเบียบ|คำสั่ง|คู่มือ|ข้อบังคับ|หลักนิยม",
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร สพร.ทอ.",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-nkrafa-regs",
+      "enabled": true,
+      "dept": "รร.นนก.",
+      "name": "โรงเรียนนายเรืออากาศฯ — แผน/คำสั่ง/ระเบียบ (ทั้งหน้า, Drive → ลิงก์)",
+      "start_urls": [
+        "https://nkrafa.rtaf.mi.th/dictation"
+      ],
+      "allow_domains": [
+        "nkrafa.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร รร.นนก.",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-rdc-regs",
+      "enabled": true,
+      "dept": "ศวอ.ทอ.",
+      "name": "ศวอ.ทอ. — ระเบียบ คำสั่ง ที่เกี่ยวข้องกับงานวิจัย (ทั้งหน้า)",
+      "start_urls": [
+        "https://rdc.rtaf.mi.th/raebiiyb-khamsang-thiiekiiywkh-ngkabngaanwicchay"
+      ],
+      "allow_domains": [
+        "rdc.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร ศวอ.ทอ.",
+      "default_tags": []
+    },
+    {
+      "id": "rtaf-software-std",
+      "enabled": true,
+      "dept": "ศซว.ทอ.",
+      "name": "ศูนย์ซอฟต์แวร์กองทัพอากาศ — คู่มือ มาตรฐานการพัฒนาซอฟต์แวร์ (ทั้งหน้า)",
+      "start_urls": [
+        "https://software.rtaf.mi.th/%E0%B8%84-%E0%B8%A1-%E0%B8%AD-%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9E-%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B8%8B%E0%B8%AD%E0%B8%9F%E0%B8%95-%E0%B9%81%E0%B8%A7%E0%B8%A3-%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97-%E0%B8%9E%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A8"
+      ],
+      "allow_domains": [
+        "software.rtaf.mi.th"
+      ],
+      "file_url_regex": "/web/content/\\d+|\\.(pdf|docx?)(\\?|$)",
+      "link_only_regex": "drive\\.google\\.com/|docs\\.google\\.com/|anyflip\\.com/|fliphtml5\\.com/",
+      "title_from": "block",
+      "dedupe_title": true,
+      "title_must_not_match": "ราคากลาง|ประกวดราคา|ผู้ชนะ|VDO|GlobalProtect|Lib(?:er|re) ?Office|Microsoft|No ?Gift|ไม่รับของขวัญ|ข้อบังคับสหกรณ์|ระเบียบสหกรณ์|เงินกู้|ขอส่งคืน|รับฟังความคิดเห็น|ครบรอบ|ประวัติหน่วยงาน|ของ [นพจร]\\.[อทตส]\\.|\\(ลับ|ลับมาก|ลับที่สุด|ลับเฉพาะ|ราชการลับ|(?:ทอ|กห)\\.?\\s*\\(?(?:เฉพาะ)?\\)?\\s*ลับ|ทะเบียนความเสี่ยง|รายชื่อ|วัตถุมงคล|เงินเดือน \\(ข้อมูล|บัญชีราคา|วันเด็ก",
+      "default_category": "เอกสาร ศซว.ทอ.",
+      "default_tags": []
     }
   ],
   "category_keywords": {
